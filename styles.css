@@ -11,37 +11,296 @@ img { max-width: 100%; height: auto; }
 
 /* Your styles start here. */
 
-const PRICES = { check: 10, full: 45 };
-const REPAIR_PRICE = 5;
- 
-const form = document.querySelector('#booking-form');
-const service = document.querySelector('#service');
-const repairs = document.querySelector('#repairs');
-const estimate = document.querySelector('#estimate');
-const message = document.querySelector('#message');
- 
-function updateEstimate() {
-  const count = Number(repairs.value);
-  if (repairs.value.trim() === '' || !Number.isInteger(count) || count < 0) {
-    estimate.textContent = 'Enter a whole number of small repairs, 0 or more.';
-    estimate.classList.add('error');
-    return;
-  }
-  estimate.classList.remove('error');
-  const total = PRICES[service.value] + count * REPAIR_PRICE;
-  estimate.textContent = `Estimated price: EUR ${total}`;
+
+/* RESET */
+* {
+    box-sizing: border-box;
 }
- 
-service.addEventListener('change', updateEstimate);
-repairs.addEventListener('input', updateEstimate);
-repairs.addEventListener('change', updateEstimate);
- 
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const name = document.querySelector('#name').value.trim();
-  const who = name === '' ? '' : `, ${name}`;
-  message.textContent =
-    `Thanks${who}. Nothing was sent and nothing was booked: this page is a demo and has no server.`;
-});
- 
-updateEstimate();
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+    color: #172b4d;
+    background: #f7f8fa;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* COLOURS */
+:root {
+    --yellow: #f5eeb4;
+    --yellow-dark: #dcd584;
+    --navy: #172b4d;
+    --white: #ffffff;
+    --light: #f7f8fa;
+    --border: #e2e6ec;
+}
+
+/* HEADER */
+.site-header {
+    background: var(--white);
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+nav a {
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: #8a7900;
+}
+
+/* HERO SECTION */
+.hero {
+    background: var(--navy);
+    padding: 85px 8%;
+    text-align: center;
+}
+
+.hero h1 {
+    color: var(--yellow);
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height: 1.2;
+    margin: 0 0 20px;
+}
+
+.hero p {
+    color: var(--white);
+    font-size: 1.2rem;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* MAIN CONTENT */
+main {
+    width: 100%;
+}
+
+main > section:not(.hero) {
+    max-width: 1050px;
+    margin: 45px auto;
+    padding: 35px;
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.04);
+}
+
+h2 {
+    font-size: 1.7rem;
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: var(--navy);
+}
+
+h3 {
+    color: var(--navy);
+}
+
+/* WHEN AND WHERE */
+#when img {
+    display: block;
+    width: 280px;
+    max-width: 100%;
+    margin: 20px auto;
+    border-radius: 12px;
+}
+
+#when ul {
+    list-style: none;
+    padding: 0;
+    max-width: 500px;
+    margin: 25px auto 0;
+}
+
+#when li {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* PRICE CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: var(--yellow);
+    border: 1px solid var(--yellow-dark);
+    padding: 30px 20px;
+    border-radius: 12px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card h3 {
+    font-size: 1.1rem;
+    margin: 0 0 15px;
+}
+
+.card p {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0;
+}
+
+/* BOOKING FORM */
+#booking-form {
+    max-width: 650px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--navy);
+    margin-top: 10px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd2dc;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    background: var(--white);
+    color: var(--navy);
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid var(--yellow-dark);
+    border-color: var(--navy);
+}
+
+/* ESTIMATE */
+#estimate {
+    background: var(--yellow);
+    padding: 18px;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-top: 20px;
+}
+
+#estimate.error {
+    background: #fff0f0;
+    color: #a11919;
+}
+
+/* BUTTON */
+button {
+    background: var(--navy);
+    color: var(--white);
+    padding: 15px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background: #29466f;
+    transform: translateY(-2px);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #b29b00;
+    outline-offset: 3px;
+}
+
+/* BOOKING MESSAGE */
+#message {
+    max-width: 650px;
+    margin: 20px auto;
+    font-weight: 600;
+}
+
+/* FOOTER */
+footer {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 60px;
+}
+
+footer p {
+    margin: 8px 0;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .site-header {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 60px 20px;
+    }
+
+    main > section:not(.hero) {
+        margin: 20px 15px;
+        padding: 25px 20px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 25px;
+    }
+}
